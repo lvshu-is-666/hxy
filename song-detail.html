@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>歌曲详情 - 黄霄雲个人网站</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌟</text></svg>">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">黄霄雲</a>
+            <ul class="nav-links">
+                <li><a href="index.html">主页</a></li>
+                <li><a href="songs.html" class="active">单曲</a></li>
+                <li><a href="concerts.html">演唱会</a></li>
+                <li><a href="performances.html">现场演出</a></li>
+                <li><a href="variety.html">综艺</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container">
+        <a href="songs.html" class="back-btn">← 返回单曲列表</a>
+        
+        <div class="detail-container" id="songDetail">
+            <div class="loading">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-slogan">
+                    飞黄如星，霄洒凌雲；星辰大海，为雲而来！
+                </div>
+                <div class="footer-copyright">
+                    © 2025 bilibili@lvshu. All rights reserved.
+                </div>
+                <div class="footer-links">
+                    <a href="changelog.html">更新日志</a>
+                    <a href="https://space.bilibili.com/4179470" target="_blank">B站主页</a>
+                    <a href="https://weibo.com/huangxiaoyun" target="_blank">微博</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 歌曲数据库
+        const songsDatabase = {
+            'S062': {
+                id: 'S062',
+                title: '星辰大海',
+                subtitle: '2021-01-15',
+                artist: '黄霄雲',
+                composer: '瞿子千、刘涛',
+                lyricist: '瞿子千、刘涛、温莨',
+                arranger: '瞿子千',
+                label: '好乐无荒',
+                type: '原唱',
+                description: '《你的答案》团队携手作品',
+                intro: `2021年初，面包在《歌手》遭受的网暴余波仍未散尽，身上被贴满恶意标签，处于几近退圈的生涯最低谷时期。此时一首《星辰大海》横空出世，上线不到两周迅速登顶各大音乐榜单，在抖音更是创下了超70亿次的播放数据。因为这首大爆单曲面包重新收获到一些晚会和音综的邀约，逐步回归大众视野。这首歌是面包于深渊中的救赎，亦是魔星在黑夜里的灯塔。"漫漫长夜不曾离开，我向你奔赴而来"你就是我们的星辰大海！`,
+                lyrics: `我愿变成一颗恒星
+守护海底的蜂鸣
+It's my dream it's magic
+照亮你的心
+To your eyes 有多远的距离
+穿过人海 别停下来
+趁现在还有期待
+会不会我们的爱
+会被风吹向大海
+不再回来
+每当你向我走来
+告诉我星辰大海
+
+【歌手版】
+mix《人鱼之歌》
+漫漫长夜不曾离开
+我向你奔赴而来
+
+遥遥微光 与我同行
+盛开在黎明
+To your eyes 有多远的距离
+穿过人海 别停下来
+趁现在还有期待
+会不会我们的爱
+会被风吹向大海
+不再回来
+每当你向我走来
+告诉我星辰大海
+
+趁现在还有期待
+会不会我们的爱
+会被风吹向大海
+不再回来
+每当你向我走来
+告诉我星辰大海
+会不会我们的爱
+像星辰守护大海
+不曾离开
+我向你奔赴而来
+你就是星辰大海
+
+【原版】
+我眼中炽热的恒星
+长夜里照我前行
+
+【新版】
+我愿变成一颗流星
+照亮着你我的心
+穿越人海别停下来
+漫漫长夜不曾离开
+我向你奔赴而来
+趁现在还有期待
+会不会我们的爱
+会被风吹向大海
+不再回来
+每当你向我走来
+告诉我星辰大海
+会不会我们的爱
+像星辰守护大海
+不曾离开
+我向你奔赴而来
+你就是星辰大海
+mix《打开》吟唱`,
+                links: [
+                    { title: '2021.1.15 原版', url: 'https://www.bilibili.com/video/BV1Rz4y1U7ZH' },
+                    { title: '2025.1.15 四周年·粉丝自制MV', url: 'https://www.bilibili.com/video/BV1BFcve9E4w' },
+                    { title: '2025.03.22 宇宙无敌号 广州巡回演唱会', url: 'https://www.bilibili.com/video/BV15ZZ8YfEFa' }
+                ]
+            },
+            'S132': {
+                id: 'S132',
+                title: '没语季节',
+                subtitle: '2024-07-20',
+                artist: '黄霄雲',
+                composer: '黄霄雲',
+                lyricist: '易家扬',
+                arranger: '彭轩、黄霄雲、沈力',
+                label: '华纳唱片',
+                type: '原唱',
+                description: '个人第1张专辑《没语季节》同名首发主打曲',
+                intro: '个人第1张专辑《没语季节》同名主打曲',
+                lyrics: `瞧闷雨 躲阴天
+听心底 哑音乐
+多少星月 换多少无人节
+当有人没有赴约
+梦很野 苦在熬夜
+但风还搂着明天
+哪怕一辈子等一眼 求后来别凋谢
+害整个梅雨失窃
+告诉我没语季节 为何不理世界
+爱轻的像几片雪 重的像从前
+快忘了没语季节 背着光告别
+孤独 荡着 秋千
+来帮我 剪下昼夜吧
+等没等到都无解
+思念一张脸两三年 四处飞舞的流年
+都怪雨总爱耻笑昨天
+抱住我没语季节 话贴在耳朵边
+爱近的像掌心线 远的像光年
+因为在没语季节 人会听不到哽咽
+轻轻吼 慢慢的喊 骂日月
+某天 被记忆瞪着的人
+哪天 被别人闷着的心
+真的 被寂寞摁着
+人再也分不出假的真的
+雷无声 云里也藏针
+最初爱笑的 最后可全都哭成
+没话讲的脸
+抱住我没语季节 话贴在耳朵边
+爱近的像掌心线 远的像光年
+因为在没语季节 人听不到哽咽
+轻轻吼 慢慢喊 回见
+抿着嘴 安静的 走人间`,
+                links: [
+                    { title: '2024.07.25 官方MV', url: 'https://www.bilibili.com/video/BV1X142147Tv' },
+                    { title: '黄霄雲「宇宙无敌号」巡回演唱会 - 上海站', url: 'https://www.bilibili.com/video/BV1WAtCzEE8w' },
+                    { title: '黄霄雲「宇宙无敌号」巡回演唱会 - 宁波站', url: 'https://www.bilibili.com/video/BV189h6z4ELt' }
+                ]
+            },
+            'S021': {
+                id: 'S021',
+                title: '打开',
+                subtitle: '2018-05-07',
+                artist: '黄霄雲',
+                composer: '黄霄雲',
+                lyricist: '米果',
+                arranger: '余威、黄霄雲',
+                label: '独立发行',
+                type: '原唱',
+                description: '黄霄雲的第1首正式发行的原创歌曲',
+                intro: '个人发行的第一首原创歌曲。面包高中时便创作了《打开》，意在鼓舞当时二战艺考的自己和未来同为高考拼搏的考生。在有梦的夜晚，不一定有声响，但一定有光亮。',
+                lyrics: `打开
+像睡不醒的梦
+身边空无一人醒来的清晨
+如果只是一阵风
+为何不是来的太迟 就是太早
+这世上很多如果如果
+爱做梦 爱上唱歌
+那些最单纯的快乐
+如果说 倦过 又逃过 也爱过 也拥抱过
+对了错了好似也成真过
+是时候继续往前走
+我要你打开
+当悲伤不断重复眼前向你 索要一点点坦白
+要你打开
+在用尽最后一分努力后笑了
+我想我在此刻能够做的
+就是告诉你珍贵的东西值得你
+在痛苦中直起身来继续努力前行寻找和遇到
+我想你在此刻应该做的
+害怕结果还是害怕错过
+问自己
+一句我在怕什么如果没有明 天给我浪费或沉默
+像睡不醒的梦
+身边空无一人醒来的清晨
+原来只是一阵风
+这已是行程的终点 也像是起点
+阳光在整座松林间穿过
+穿过很多如果如果
+错过的不能再错过
+我要用怎样的心情来告诉你呢
+有些事情只要你觉得值得
+便相信自己 相信我
+我要你打开
+当悲伤不断重复眼前向你 索要一点点坦白
+要你打开
+在用尽最后一分努力后笑了
+我想你在此刻应该做的
+害怕结果还是害怕错过
+问自己
+一句我在怕什么如果没有明 天给我浪费或沉默
+我要你打开
+把一颗谦卑的心放回到尘埃
+要你打开
+茫茫星海以一个姿态`,
+                links: [
+                    { title: '2025.03.22 宇宙无敌号 广州巡回演唱会', url: 'https://www.bilibili.com/video/BV15hR6YjE7a' },
+                    { title: '现场live混剪', url: 'https://www.bilibili.com/video/BV1zn4y1Q7CB' }
+                ]
+            },
+            'S135': {
+                id: 'S135',
+                title: '玫瑰星云',
+                subtitle: '2024-07-31',
+                artist: '黄霄雲',
+                composer: '黄霄雲',
+                lyricist: '林乔 / 午上',
+                arranger: '余威',
+                label: '华纳唱片',
+                type: '原唱',
+                description: '个人第1张专辑《没语季节》主打曲',
+                intro: '个人第1张专辑《没语季节》主打曲',
+                lyrics: `以渺小身躯
+遥望宇宙无垠
+目光在游离
+雕刻生命的纹理
+炙热的 起伏的呼吸
+吹开我 深红的印记
+层叠中 几瞬息
+要鲜艳 要雀跃 要肆意
+去盛开 去翻涌 去绚丽
+要让风 穿过身体
+才足够 感受我的心
+它会是 绽放星云中
+耀眼恒星
+时间有缝隙
+若我总有憧憬
+消逝又降生
+不同瞬间的自己
+像无数 微弱的星尘
+围绕我 命定的轨迹
+让世界 为我停
+要鲜艳 要雀跃 要肆意
+去盛开 去翻涌 去绚丽
+要让风 穿过身体
+去感受 绽放着的心
+它会像 宇宙中玫瑰
+不凋零
+不凋零
+要热烈 要坚硬 要相信
+要成为 黑暗中 的光明
+要耗尽 每一个自己
+去献上 我和我的心
+那是我 献给世界的
+玫瑰星云`,
+                links: [
+                    { title: '2025.03.22 宇宙无敌号 广州巡回演唱会', url: 'https://www.bilibili.com/video/BV1x2fgYbEk2' }
+                ]
+            },
+            'S136': {
+                id: 'S136',
+                title: '盲选',
+                subtitle: '2024-08-09',
+                artist: '黄霄雲',
+                composer: '黄霄雲',
+                lyricist: '小寒',
+                arranger: '黄霄雲',
+                label: '华纳唱片',
+                type: '原唱',
+                description: '个人第1张专辑《没语季节》概念主打曲',
+                intro: '个人第1张专辑《没语季节》概念主打曲。艺考那年，马克老师提供的无偿钢伴，奏响了面包逐梦道路的新篇，也衔接起这段亦师亦友奋斗岁月的起点。这八年来，他们各自都登上了越来越大的舞台，但在关键的里程节点依然会再度联袂出演。相信即便今晚的聚光灯亮如明月，依然不及马克老师记忆中那个扎着马尾辫的女孩耀眼。梦想是不会发光的，发光的是追梦的你',
+                lyrics: `隐约 琴谱好几页
+突然伸展出音阶 有如梯阶
+隐约 音符被衔接
+在引导着我跨越 来你的世界
+好胆怯 但我步伐坚决
+不妥协 感觉 感觉
+聚光灯如明月 照在漆黑的夜
+才会格外皎洁
+会成为灯塔 或视为箭靶
+确认的方法 先解下盔甲
+笑就笑我傻 高歌至沙哑
+盲眼选拔 与梦对打
+看回转木马 兜圈能去哪
+自由的筹码 是不准想家
+要通过关卡 我不害怕
+不作罢 扭开门把
+说童话（你有权表达）
+好假（说我不听话）
+要长大 才能伟大
+宁可 挣扎
+不想 再等一下 忍一下
+理想 从不是盲目选择的呀
+好吗 尚好年华 就让我挥洒
+好吗 别抹煞
+会成为灯塔 或视为箭靶
+我有我方法 让伤痕结痂
+固执不是傻 高歌至沙哑
+盲眼选拔 我也不差
+看回转木马 兜圈能去哪
+自由筹码 即便浪迹天涯
+关卡 是一场自问自答
+越按捺 越害怕 越不作罢
+说童话（你有权表达）
+好假（说我不听话）
+要长大 才能伟大
+宁可 挣扎
+不想 再等一下 忍一下
+理想 从不是盲目选择的呀`,
+                links: [
+                    { title: '官方MV', url: 'https://www.bilibili.com/video/BV1DU6YYSEVU' },
+                    { title: '黄霄雲「宇宙无敌号」巡回演唱会 - 成都站', url: 'https://www.bilibili.com/video/BV1W5TMzhEU9' },
+                    { title: '黄霄雲「宇宙无敌号」巡回演唱会 - 上海站', url: 'https://www.bilibili.com/video/BV1UtYmzLEwv' }
+                ]
+            }
+        };
+
+        // 获取URL参数
+        function getUrlParameter(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        // 显示歌曲详情
+        function displaySongDetail(songId) {
+            const song = songsDatabase[songId];
+            if (!song) {
+                document.getElementById('songDetail').innerHTML = `
+                    <div class="detail-container">
+                        <div class="detail-header">
+                            <h2 class="detail-title">歌曲未找到</h2>
+                            <p class="detail-subtitle">请检查歌曲ID是否正确</p>
+                        </div>
+                        <div style="text-align: center; margin-top: 2rem;">
+                            <a href="songs.html" class="btn">返回单曲列表</a>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const detailHTML = `
+                <div class="detail-header">
+                    <h2 class="detail-title">${song.title}</h2>
+                    <p class="detail-subtitle">${song.subtitle} | ${song.type}</p>
+                    <div class="card-id" style="display: inline-block; margin-top: 1rem;">${song.id}</div>
+                </div>
+                
+                <div class="detail-section">
+                    <h3>基本信息</h3>
+                    <div class="detail-info">
+                        <div class="info-item">
+                            <div class="info-label">原唱</div>
+                            <div class="info-value">${song.artist}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">作曲</div>
+                            <div class="info-value">${song.composer}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">作词</div>
+                            <div class="info-value">${song.lyricist}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">编曲</div>
+                            <div class="info-value">${song.arranger}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">唱片公司</div>
+                            <div class="info-value">${song.label}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">发行日期</div>
+                            <div class="info-value">${song.subtitle}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>作品介绍</h3>
+                    <div class="detail-content">
+                        <p><strong>${song.description}</strong></p>
+                        <br>
+                        <p>${song.intro}</p>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>歌词</h3>
+                    <div class="lyrics">${song.lyrics}</div>
+                </div>
+
+                ${song.links && song.links.length > 0 ? `
+                <div class="detail-section">
+                    <h3>相关视频</h3>
+                    <div class="detail-content">
+                        ${song.links.map(link => `
+                            <div style="margin-bottom: 1rem;">
+                                <a href="${link.url}" target="_blank" class="btn btn-outline">
+                                    🔗 ${link.title}
+                                </a>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                ` : ''}
+            `;
+
+            document.getElementById('songDetail').innerHTML = detailHTML;
+        }
+
+        // 页面加载时显示歌曲详情
+        document.addEventListener('DOMContentLoaded', function() {
+            const songId = getUrlParameter('id');
+            if (songId) {
+                displaySongDetail(songId);
+            } else {
+                document.getElementById('songDetail').innerHTML = `
+                    <div class="detail-container">
+                        <div class="detail-header">
+                            <h2 class="detail-title">参数错误</h2>
+                            <p class="detail-subtitle">请提供歌曲ID参数</p>
+                        </div>
+                        <div style="text-align: center; margin-top: 2rem;">
+                            <a href="songs.html" class="btn">返回单曲列表</a>
+                        </div>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

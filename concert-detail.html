@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>演唱会详情 - 黄霄雲个人网站</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌟</text></svg>">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">黄霄雲</a>
+            <ul class="nav-links">
+                <li><a href="index.html">主页</a></li>
+                <li><a href="songs.html">单曲</a></li>
+                <li><a href="concerts.html" class="active">演唱会</a></li>
+                <li><a href="performances.html">现场演出</a></li>
+                <li><a href="variety.html">综艺</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container">
+        <a href="concerts.html" class="back-btn">← 返回演唱会列表</a>
+        
+        <div class="detail-container" id="concertDetail">
+            <div class="loading">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-slogan">
+                    飞黄如星，霄洒凌雲；星辰大海，为雲而来！
+                </div>
+                <div class="footer-copyright">
+                    © 2025 bilibili@lvshu. All rights reserved.
+                </div>
+                <div class="footer-links">
+                    <a href="changelog.html">更新日志</a>
+                    <a href="https://space.bilibili.com/4179470" target="_blank">B站主页</a>
+                    <a href="https://weibo.com/huangxiaoyun" target="_blank">微博</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 演唱会数据库
+        const concertsDatabase = {
+            'A001': {
+                id: 'A001',
+                title: '「打开」演唱会',
+                subtitle: '2023-08-19',
+                location: '广州',
+                venue: '广州体育馆',
+                type: '个人演唱会',
+                description: '黄霄雲个人首场演唱会',
+                intro: '黄霄雲个人首场演唱会，在广州举办。这是她音乐道路上的重要里程碑，象征着她向世界敞开心扉，用音乐与观众真诚对话。',
+                setlist: [
+                    { part: 'Part 1', songs: ['打开', '挑战', '幻想', 'Sad Sometimes', '你懂的思念+如果再爱', '你逆着光而来', '带我去很远地方'] },
+                    { part: 'Part 2', songs: ['重返地球', '光之黎明', '没了我你依然拥有太阳', 'Se Florin(玫瑰星云未填词版)', '梦返'] },
+                    { part: 'Part 3', songs: ['Lydia', '说谎动物', '跃入星光(Into the Light)', '要不然我们就这样一万年', '四季与你', '流浪的红舞鞋', 'The Diva Dance(第五元素)'] },
+                    { part: 'Part 4', songs: ['Oracle', '平行线+Wish You Were Here', '诀爱', '蝴蝶夫人'] },
+                    { part: '安可', songs: ['以我之躯', '星辰大海'] }
+                ],
+                videos: [
+                    { title: 'ObscureW 8K版', url: 'https://www.bilibili.com/video/BV11j41172K' },
+                    { title: 'Ghost_Southern 4K版', url: 'https://www.bilibili.com/video/BV1×44y1F74X' },
+                    { title: '其名二橘 4K版', url: 'https://www.bilibili.com/video/BV1SN4y1d7LPI' }
+                ]
+            },
+            'A002': {
+                id: 'A002',
+                title: '「打开」演唱会',
+                subtitle: '2023-08-20',
+                location: '广州',
+                venue: '广州体育馆',
+                type: '个人演唱会',
+                description: '「打开」演唱会第二场',
+                intro: '「打开」演唱会第二场，延续首场精彩，带来更多惊喜表演。',
+                setlist: [
+                    { part: 'Part 1', songs: ['打开', '挑战', '幻想', 'Sad Sometimes', '羽众不同', '你逆着光而来', '带我去很远地方'] },
+                    { part: 'Part 2', songs: ['重返地球', '光之黎明', 'Se Florin(玫瑰星云未填词版)', '梦返', '淬炼', '亲爱的，那不是爱情'] },
+                    { part: 'Part 3', songs: ['Lydia', '说谎动物', '跃入星光(Into the Light)', '要不然我们就这样一万年', '窗外大雨', '故人归', '流浪的红舞鞋', 'The Diva Dance(第五元素)'] },
+                    { part: 'Part 4', songs: ['Oracle', '平行线+Wish You Were Here', '诀爱', '蝴蝶夫人'] },
+                    { part: '安可', songs: ['以我之躯', '星辰大海'] }
+                ],
+                videos: [
+                    { title: 'ObscureW 8K版', url: 'https://www.bilibili.com/video/BV1Wr4y1R7FU' },
+                    { title: '把打开唱到鸟巢去 4K版', url: 'https://www.bilibili.com/video/BV1r14y1k7yJ' },
+                    { title: '小炒面 1080P版', url: 'https://www.bilibili.com/video/BV1Ri411i7Ww' }
+                ]
+            },
+            'A003': {
+                id: 'A003',
+                title: '「宇宙无敌号」演唱会',
+                subtitle: '2024-11-01',
+                location: '北京',
+                venue: '北京工人体育馆',
+                type: '巡回演唱会',
+                description: '「宇宙无敌号」巡回演唱会首站',
+                intro: '「宇宙无敌号」巡回演唱会首站，在北京举办。这场演唱会以"宇宙"为主题，寓意着音乐的无限可能和黄霄雲在音乐宇宙中的探索精神。',
+                setlist: [
+                    { part: 'Part 1', songs: ['挑战', '蝴蝶夫人', '平行线', '没语季节'] },
+                    { part: 'Part 2', songs: ['带我去很远地方', '跃入星光(Into the Light)', '小云', '月牙湾', '人鱼之歌', '要不然我们就这样一万年', '十', '予你'] },
+                    { part: 'Part 3', songs: ['没了我你依然拥有太阳', '光之黎明', '羽众不同', '弦上生花', '盲选', '然后呢，最后呢'] },
+                    { part: 'Part 4', songs: ['DAN DAN 心魅かれてく (渐渐被你吸引)', '以我之躯', '回音如果', 'All By Myself', '不潮不用花钱', '觉醒时代'] },
+                    { part: '安可', songs: ['打开', '星辰大海'] }
+                ],
+                videos: [
+                    { title: 'ObscureW 8K版', url: 'https://www.bilibili.com/video/BV1KHDcYLEyXI' },
+                    { title: '暮光之南-魔星6K版', url: 'https://www.bilibili.com/video/BV1RmDvYsEWL' },
+                    { title: '松鼠磕芝士 4K版', url: 'https://www.bilibili.com/video/BV11FDFY6E2Q' }
+                ]
+            },
+            'A005': {
+                id: 'A005',
+                title: '「宇宙无敌号」巡回演唱会',
+                subtitle: '2025-03-22',
+                location: '广州',
+                venue: '广州体育馆',
+                type: '巡回演唱会',
+                description: '「宇宙无敌号」巡回演唱会广州站',
+                intro: '「宇宙无敌号」巡回演唱会广州站，这是巡演的重要一站，带来了精心编排的曲目和震撼的舞台效果。',
+                setlist: [
+                    { part: 'Part 1', songs: ['淬炼', '蝴蝶夫人', '平行线+Wish You Were Here', '没语季节', '回音如果', '我知道', '玫瑰星云'] },
+                    { part: 'Part 2', songs: ['带我去很远地方', '跃入星光(Into the Light)', '小云', '人鱼之歌', '当爱', '喜帖街', '以我之躯', '要不然我们就这样一万年', '致不存在的恋人'] },
+                    { part: 'Part 3', songs: ['梦返', '没了我你依然拥有太阳', '画中来', '然后呢，最后呢', '光之黎明', '那些你很冒险的梦+她说', '连名带姓', '亲爱的，那不是爱情', '盲选'] },
+                    { part: 'Part 4', songs: ['DAN DAN 心魅かれてく (渐渐被你吸引)', 'All By Myself', '不潮不用花钱', 'Oracle', '烟火里的尘埃', '觉醒时代'] },
+                    { part: '安可', songs: ['打开', '星辰大海'] }
+                ],
+                videos: [
+                    { title: 'ObscureW 8K版', url: 'https://www.bilibili.com/video/BV1CcoUYdE2e' },
+                    { title: '暮光之南-魔星6K版', url: 'https://www.bilibili.com/video/BV1g2oiYqEiM' },
+                    { title: 'CosmicCruiser 8K版', url: 'https://www.bilibili.com/video/BV1BiLYzyE20' }
+                ]
+            },
+            'A006': {
+                id: 'A006',
+                title: '「宇宙无敌号」巡回演唱会',
+                subtitle: '2025-05-24',
+                location: '成都',
+                venue: '成都现代五项赛事中心',
+                type: '巡回演唱会',
+                description: '「宇宙无敌号」巡回演唱会成都站',
+                intro: '「宇宙无敌号」巡回演唱会成都站，带来了精彩的演出和难忘的夜晚。',
+                setlist: [
+                    { part: 'Part 1', songs: ['Oracle', '打开', '蝴蝶夫人', '没了我你依然拥有太阳+没语季节', '烟火里的尘埃', '回音如果'] },
+                    { part: 'Part 2', songs: ['带我去很远地方', '跃入星光(Into the Light)', '小云', '弦上生花', '喜帖街'] },
+                    { part: 'Part 3', songs: ['要不然我们就这样一万年', '画中来', '美丽的神话', '拯救'] },
+                    { part: 'Part 4', songs: ['人鱼之歌', '唯一', '光之黎明', '小云', '落凡尘', '四季与你', '梦返', '盲选'] },
+                    { part: 'Part 5', songs: ['DAN DAN 心魅かれてく (渐渐被你吸引)', '不潮不用花钱', '平行线+Wish You Were Here', '觉醒时代', '玫瑰星云'] },
+                    { part: '安可', songs: ['星辰大海', '光之黎明'] }
+                ],
+                videos: [
+                    { title: 'ObscureW 暮光之南-魔星6K版 8K版', url: 'https://www.bilibili.com/video/BV1DQiKzfE6V' },
+                    { title: '暮光之南-魔星6K版 4K版', url: 'https://www.bilibili.com/video/BV1dUikzqEUil' },
+                    { title: 'CosmicCruiser 8K版', url: 'https://www.bilibili.com/video/BV11qiZzcEWwl' }
+                ]
+            },
+            'A007': {
+                id: 'A007',
+                title: '「宇宙无敌号」巡回演唱会',
+                subtitle: '2025-07-26',
+                location: '上海',
+                venue: '上海梅赛德斯奔驰文化中心',
+                type: '巡回演唱会',
+                description: '「宇宙无敌号」巡回演唱会上海站',
+                intro: '「宇宙无敌号」巡回演唱会上海站，在这个国际化大都市带来了精彩的演出。',
+                setlist: [
+                    { part: 'Part 1', songs: ['Oracle', '淬炼', '打开', '蝴蝶夫人', '四季与你', '你的答案'] },
+                    { part: 'Part 2', songs: ['带我去很远地方', '跃入星光(Into the Light)', '小云', '没语季节', '烟火里的尘埃', '好日子'] },
+                    { part: 'Part 3', songs: ['当爱+别叹', '天下', '画中来', '要不然我们就这样一万年', '沈园外', '怎叹'] },
+                    { part: 'Part 4', songs: ['人鱼之歌', '梦返', '说谎动物', '连名带姓', 'Sad Sometimes', '盲选'] },
+                    { part: 'Part 5', songs: ['DAN DAN 心魅かれてく (渐渐被你吸引)', '不潮不用花钱+上海滩', '平行线+Wish You Were Here', '觉醒时代'] },
+                    { part: '安可', songs: ['星辰大海', '光之黎明'] }
+                ],
+                videos: [
+                    { title: 'ObscureW 8K版', url: 'https://www.bilibili.com/video/BV1jE8Yz5E6z' },
+                    { title: '暮光之南-魔星6K版 4K版', url: 'https://www.bilibili.com/video/BV1L48qzsESK' },
+                    { title: 'CosmicCruiser 4K版', url: 'https://www.bilibili.com/video/BV1VKtyzNEQc' }
+                ]
+            },
+            'A008': {
+                id: 'A008',
+                title: '「宇宙无敌号」巡回演唱会',
+                subtitle: '2025-08-23',
+                location: '宁波',
+                venue: '宁波奥体中心',
+                type: '巡回演唱会',
+                description: '「宇宙无敌号」巡回演唱会宁波站',
+                intro: '「宇宙无敌号」巡回演唱会宁波站，为这次巡演画上了圆满的句号。',
+                setlist: [
+                    { part: 'Part 1', songs: ['打开', '回音如果', '四季与你', '平行线+Wish You Were Here', '羽众不同'] },
+                    { part: 'Part 2', songs: ['带我去很远地方', '跃入星光(Into the Light)', '小云', '烟火里的尘埃', '没语季节'] },
+                    { part: 'Part 3', songs: ['梁祝', '故人归+落凡尘+别叹', '画中来', '要不然我们就这样一万年', '天下', '三界四洲', '丝路谣'] },
+                    { part: 'Part 4', songs: ['人鱼之歌', '然后呢，最后呢', '重返地球', '玫瑰星云', 'Sad Sometimes', '梦返', '盲选'] },
+                    { part: 'Part 5', songs: ['Oracle', 'DAN DAN 心魅かれてく (渐渐被你吸引)', '不潮不用花钱+上海滩', '蝴蝶夫人', '光之黎明', '觉醒时代'] },
+                    { part: '安可', songs: ['星辰大海'] }
+                ],
+                videos: [
+                    { title: 'ObscureW-魔星8K版 8K版', url: 'https://www.bilibili.com/video/BV1A4eLzSEqYI' },
+                    { title: '暮光之南-魔星6K版 4K版', url: 'https://www.bilibili.com/video/BV1pca3zPECZI' },
+                    { title: '黄霄雲live 8K版', url: 'https://www.bilibili.com/video/BV1zYefzeEbE' }
+                ]
+            }
+        };
+
+        // 获取URL参数
+        function getUrlParameter(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        // 显示演唱会详情
+        function displayConcertDetail(concertId) {
+            const concert = concertsDatabase[concertId];
+            if (!concert) {
+                document.getElementById('concertDetail').innerHTML = `
+                    <div class="detail-container">
+                        <div class="detail-header">
+                            <h2 class="detail-title">演唱会未找到</h2>
+                            <p class="detail-subtitle">请检查演唱会ID是否正确</p>
+                        </div>
+                        <div style="text-align: center; margin-top: 2rem;">
+                            <a href="concerts.html" class="btn">返回演唱会列表</a>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const setlistHTML = concert.setlist.map(part => `
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--primary-color); margin-bottom: 1rem;">${part.part}</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.5rem;">
+                        ${part.songs.map(song => `
+                            <div style="padding: 0.5rem; background: var(--background-light); border-radius: 6px; border-left: 3px solid var(--accent-color);">
+                                🎵 ${song}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            const videosHTML = concert.videos.map(video => `
+                <div style="margin-bottom: 1rem;">
+                    <a href="${video.url}" target="_blank" class="btn btn-outline">
+                        🎬 ${video.title}
+                    </a>
+                </div>
+            `).join('');
+
+            const detailHTML = `
+                <div class="detail-header">
+                    <h2 class="detail-title">${concert.title}</h2>
+                    <p class="detail-subtitle">${concert.location} | ${concert.subtitle} | ${concert.type}</p>
+                    <div class="card-id" style="display: inline-block; margin-top: 1rem;">${concert.id}</div>
+                </div>
+                
+                <div class="detail-section">
+                    <h3>基本信息</h3>
+                    <div class="detail-info">
+                        <div class="info-item">
+                            <div class="info-label">演出场地</div>
+                            <div class="info-value">${concert.venue}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">演出城市</div>
+                            <div class="info-value">${concert.location}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">演出日期</div>
+                            <div class="info-value">${concert.subtitle}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">演出类型</div>
+                            <div class="info-value">${concert.type}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>演唱会介绍</h3>
+                    <div class="detail-content">
+                        <p><strong>${concert.description}</strong></p>
+                        <br>
+                        <p>${concert.intro}</p>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>演出曲目</h3>
+                    ${setlistHTML}
+                </div>
+
+                ${concert.videos && concert.videos.length > 0 ? `
+                <div class="detail-section">
+                    <h3>现场视频</h3>
+                    <div class="detail-content">
+                        ${videosHTML}
+                    </div>
+                </div>
+                ` : ''}
+            `;
+
+            document.getElementById('concertDetail').innerHTML = detailHTML;
+        }
+
+        // 页面加载时显示演唱会详情
+        document.addEventListener('DOMContentLoaded', function() {
+            const concertId = getUrlParameter('id');
+            if (concertId) {
+                displayConcertDetail(concertId);
+            } else {
+                document.getElementById('concertDetail').innerHTML = `
+                    <div class="detail-container">
+                        <div class="detail-header">
+                            <h2 class="detail-title">参数错误</h2>
+                            <p class="detail-subtitle">请提供演唱会ID参数</p>
+                        </div>
+                        <div style="text-align: center; margin-top: 2rem;">
+                            <a href="concerts.html" class="btn">返回演唱会列表</a>
+                        </div>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

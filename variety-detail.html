@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>综艺详情 - 黄霄雲个人网站</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌟</text></svg>">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">黄霄雲</a>
+            <ul class="nav-links">
+                <li><a href="index.html">主页</a></li>
+                <li><a href="songs.html">单曲</a></li>
+                <li><a href="concerts.html">演唱会</a></li>
+                <li><a href="performances.html">现场演出</a></li>
+                <li><a href="variety.html" class="active">综艺</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container">
+        <a href="variety.html" class="back-btn">← 返回综艺列表</a>
+        
+        <div class="detail-container" id="varietyDetail">
+            <div class="loading">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-slogan">
+                    飞黄如星，霄洒凌雲；星辰大海，为雲而来！
+                </div>
+                <div class="footer-copyright">
+                    © 2025 bilibili@lvshu. All rights reserved.
+                </div>
+                <div class="footer-links">
+                    <a href="changelog.html">更新日志</a>
+                    <a href="https://space.bilibili.com/4179470" target="_blank">B站主页</a>
+                    <a href="https://weibo.com/huangxiaoyun" target="_blank">微博</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 综艺数据库
+        const varietyDatabase = {
+            'V001': {
+                id: 'V001',
+                title: '中国好声音 第四季',
+                subtitle: '2015年',
+                location: '全国',
+                date: '2015年',
+                type: '音乐选秀',
+                channel: '浙江卫视',
+                description: '黄霄雲音乐生涯的重要起点',
+                intro: '2015年，黄霄雲参加《中国好声音》第四季，凭借出色的演唱实力加入汪峰战队，开始了她的专业音乐道路。这是她音乐生涯的重要起点，让她从专业音乐学生走向了更广阔的舞台。',
+                mentor: '汪峰',
+                achievements: ['成功加入汪峰战队', '展现出色声乐技巧', '获得广泛关注'],
+                significance: '《中国好声音》是黄霄雲音乐生涯的起点，让她在更大的舞台上展示了自己的才华，为后续的音乐发展奠定了基础。',
+                videos: [
+                    { title: '参赛精彩片段', url: '#' }
+                ]
+            },
+            'V002': {
+                id: 'V002',
+                title: '歌手·当打之年',
+                subtitle: '2020年',
+                location: '长沙',
+                date: '2020年',
+                type: '音乐竞技',
+                channel: '湖南卫视',
+                description: '作为奇袭歌手参加《歌手·当打之年》',
+                intro: '2020年参加《歌手·当打之年》，作为奇袭歌手演唱《你的答案》等作品。虽然面临网络争议，但依然展现了出色的音乐实力。这次经历让她在更大的舞台上证明了自己。',
+                role: '奇袭歌手',
+                achievements: ['演唱《你的答案》', '展现出色唱功', '获得专业认可'],
+                significance: '参加《歌手》节目是黄霄雲职业生涯的重要挑战，让她与华语乐坛顶级歌手同台竞技，提升了她的知名度和专业认可度。',
+                videos: [
+                    { title: '《你的答案》现场', url: '#' }
+                ]
+            },
+            'V003': {
+                id: 'V003',
+                title: '天赐的声音 第二季',
+                subtitle: '2021年',
+                location: '杭州',
+                date: '2021年',
+                type: '音乐综艺',
+                channel: '浙江卫视',
+                description: '在第二季第12期节目中演唱《不鼓自鸣》',
+                intro: '在《天赐的声音》第二季第12期节目中，演唱《不鼓自鸣》，展现了深厚的声乐功底和音乐理解力。这个节目让她有机会与更多优秀音乐人交流合作。',
+                episode: '第12期',
+                achievements: ['演唱《不鼓自鸣》', '展现声乐功底', '获得好评'],
+                significance: '《天赐的声音》节目让黄霄雲展现了她在不同风格音乐上的驾驭能力，进一步提升了她的音乐影响力。',
+                videos: [
+                    { title: '《不鼓自鸣》现场', url: 'https://www.bilibili.com/video/BV1p54y1b7wM' }
+                ]
+            },
+            'V004': {
+                id: 'V004',
+                title: '天赐的声音 第三季',
+                subtitle: '2022年',
+                location: '杭州',
+                date: '2022-05-20',
+                type: '音乐综艺',
+                channel: '浙江卫视',
+                description: '与王赫野合作演唱《蝴蝶夫人》',
+                intro: '在《天赐的声音》第三季第十期节目中，与王赫野合作演唱《蝴蝶夫人》，这首歌曲获得了广泛关注和好评，成为了现象级的音乐作品。',
+                episode: '第10期',
+                partner: '王赫野',
+                achievements: ['《蝴蝶夫人》成为热门作品', '与王赫野默契配合', '获得广泛关注'],
+                significance: '这次合作是黄霄雲综艺生涯的重要突破，展现了她与其他歌手的默契配合和音乐感染力，《蝴蝶夫人》成为了她的代表作之一。',
+                videos: [
+                    { title: '《蝴蝶夫人》现场', url: 'https://www.bilibili.com/video/BV1MF411L7Zw' }
+                ]
+            },
+            'V005': {
+                id: 'V005',
+                title: '新声请指教',
+                subtitle: '2020年',
+                location: '杭州',
+                date: '2020年',
+                type: '音乐教育',
+                channel: '浙江卫视',
+                description: '参与音乐教育类综艺节目',
+                intro: '参与音乐教育类综艺节目，展现了年轻音乐人的成长历程和音乐理念。在这个节目中，她不仅展示了演唱实力，也分享了自己对音乐的理解和追求。',
+                achievements: ['分享音乐理念', '展现成长历程', '定制原创歌曲'],
+                significance: '《新声请指教》让黄霄雲有机会展示自己的创作才华，节目中为她定制的《四季与你》等歌曲获得了好评。',
+                videos: [
+                    { title: '节目精彩片段', url: '#' }
+                ]
+            }
+        };
+
+        // 获取URL参数
+        function getUrlParameter(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        // 显示综艺详情
+        function displayVarietyDetail(varietyId) {
+            const variety = varietyDatabase[varietyId];
+            if (!variety) {
+                document.getElementById('varietyDetail').innerHTML = `
+                    <div class="detail-container">
+                        <div class="detail-header">
+                            <h2 class="detail-title">综艺节目未找到</h2>
+                            <p class="detail-subtitle">请检查综艺ID是否正确</p>
+                        </div>
+                        <div style="text-align: center; margin-top: 2rem;">
+                            <a href="variety.html" class="btn">返回综艺列表</a>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const achievementsHTML = variety.achievements.map(achievement => `
+                <div style="padding: 0.5rem; background: var(--background-light); border-radius: 6px; border-left: 3px solid var(--accent-color); margin-bottom: 0.5rem;">
+                    🏆 ${achievement}
+                </div>
+            `).join('');
+
+            const videosHTML = variety.videos.map(video => `
+                <div style="margin-bottom: 1rem;">
+                    <a href="${video.url}" target="_blank" class="btn btn-outline">
+                        🎬 ${video.title}
+                    </a>
+                </div>
+            `).join('');
+
+            const detailHTML = `
+                <div class="detail-header">
+                    <h2 class="detail-title">${variety.title}</h2>
+                    <p class="detail-subtitle">${variety.channel} | ${variety.date} | ${variety.type}</p>
+                    <div class="card-id" style="display: inline-block; margin-top: 1rem;">${variety.id}</div>
+                </div>
+                
+                <div class="detail-section">
+                    <h3>基本信息</h3>
+                    <div class="detail-info">
+                        <div class="info-item">
+                            <div class="info-label">播出平台</div>
+                            <div class="info-value">${variety.channel}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">播出时间</div>
+                            <div class="info-value">${variety.date}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">节目类型</div>
+                            <div class="info-value">${variety.type}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">录制地点</div>
+                            <div class="info-value">${variety.location}</div>
+                        </div>
+                        ${variety.mentor ? `
+                        <div class="info-item">
+                            <div class="info-label">导师</div>
+                            <div class="info-value">${variety.mentor}</div>
+                        </div>
+                        ` : ''}
+                        ${variety.partner ? `
+                        <div class="info-item">
+                            <div class="info-label">合作艺人</div>
+                            <div class="info-value">${variety.partner}</div>
+                        </div>
+                        ` : ''}
+                        ${variety.episode ? `
+                        <div class="info-item">
+                            <div class="info-label">参与期数</div>
+                            <div class="info-value">${variety.episode}</div>
+                        </div>
+                        ` : ''}
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>节目介绍</h3>
+                    <div class="detail-content">
+                        <p><strong>${variety.description}</strong></p>
+                        <br>
+                        <p>${variety.intro}</p>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>节目成就</h3>
+                    <div style="margin-bottom: 1rem;">
+                        ${achievementsHTML}
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>重要意义</h3>
+                    <div class="detail-content">
+                        <p>${variety.significance}</p>
+                    </div>
+                </div>
+
+                ${variety.videos && variety.videos.length > 0 ? `
+                <div class="detail-section">
+                    <h3>节目视频</h3>
+                    <div class="detail-content">
+                        ${videosHTML}
+                    </div>
+                </div>
+                ` : ''}
+            `;
+
+            document.getElementById('varietyDetail').innerHTML = detailHTML;
+        }
+
+        // 页面加载时显示综艺详情
+        document.addEventListener('DOMContentLoaded', function() {
+            const varietyId = getUrlParameter('id');
+            if (varietyId) {
+                displayVarietyDetail(varietyId);
+            } else {
+                document.getElementById('varietyDetail').innerHTML = `
+                    <div class="detail-container">
+                        <div class="detail-header">
+                            <h2 class="detail-title">参数错误</h2>
+                            <p class="detail-subtitle">请提供综艺ID参数</p>
+                        </div>
+                        <div style="text-align: center; margin-top: 2rem;">
+                            <a href="variety.html" class="btn">返回综艺列表</a>
+                        </div>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

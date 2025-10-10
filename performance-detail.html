@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>现场演出详情 - 黄霄雲个人网站</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌟</text></svg>">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">黄霄雲</a>
+            <ul class="nav-links">
+                <li><a href="index.html">主页</a></li>
+                <li><a href="songs.html">单曲</a></li>
+                <li><a href="concerts.html">演唱会</a></li>
+                <li><a href="performances.html" class="active">现场演出</a></li>
+                <li><a href="variety.html">综艺</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container">
+        <a href="performances.html" class="back-btn">← 返回现场演出列表</a>
+        
+        <div class="detail-container" id="performanceDetail">
+            <div class="loading">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-slogan">
+                    飞黄如星，霄洒凌雲；星辰大海，为雲而来！
+                </div>
+                <div class="footer-copyright">
+                    © 2025 bilibili@lvshu. All rights reserved.
+                </div>
+                <div class="footer-links">
+                    <a href="changelog.html">更新日志</a>
+                    <a href="https://space.bilibili.com/4179470" target="_blank">B站主页</a>
+                    <a href="https://weibo.com/huangxiaoyun" target="_blank">微博</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 现场演出数据库
+        const performancesDatabase = {
+            'P001': {
+                id: 'P001',
+                title: '中国音乐学院附中德语音乐会',
+                subtitle: '早期',
+                location: '中国音乐学院附中',
+                date: '早期',
+                type: '学术演出',
+                description: '中国音乐学院附中德语音乐会',
+                intro: '在学生时代参加的德语音乐会，展现了黄霄雲早期的声乐才华和多语言演唱能力。',
+                repertoire: ['Op.39 No.5 Mondnacht (月夜)', '年轻的修女'],
+                significance: '这是黄霄雲早期音乐生涯的重要演出，展现了她扎实的声乐基础和对不同语言歌曲的驾驭能力。',
+                videos: [
+                    { title: '德语音乐会现场', url: 'https://www.bilibili.com/video/BV1t541147GP' }
+                ]
+            },
+            'P002': {
+                id: 'P002',
+                title: '中国音乐学院附中建校50周年校庆',
+                subtitle: '2014-09-09',
+                location: '中国音乐学院附中',
+                date: '2014-09-09',
+                type: '校庆演出',
+                description: '中国音乐学院附中建校50周年校庆系列活动启动仪式',
+                intro: '参与母校50周年校庆庆典，演出校歌，展现了作为优秀校友的艺术风采。',
+                repertoire: ['校歌'],
+                significance: '作为学生代表参与母校重要庆典，体现了学校对她音乐才华的认可。',
+                videos: [
+                    { title: '校庆演出视频', url: 'https://www.bilibili.com/video/BV1cE411N752' }
+                ]
+            },
+            'P005': {
+                id: 'P005',
+                title: '天赐的声音 第三季 第十期',
+                subtitle: '2022-05-20',
+                location: '杭州',
+                date: '2022-05-20',
+                type: '综艺节目',
+                description: '与王赫野合作演出《蝴蝶夫人》',
+                intro: '在《天赐的声音》第三季第十期节目中，与王赫野合作演唱《蝴蝶夫人》，这首歌曲获得了广泛关注和好评，成为了现象级的音乐作品。',
+                repertoire: ['蝴蝶夫人'],
+                significance: '这次合作是黄霄雲综艺生涯的重要突破，展现了她与其他歌手的默契配合和音乐感染力。',
+                videos: [
+                    { title: '《蝴蝶夫人》现场', url: 'https://www.bilibili.com/video/BV1MF411L7Zw' }
+                ]
+            },
+            'P012': {
+                id: 'P012',
+                title: '中国好声音2015',
+                subtitle: '2015年',
+                location: '全国',
+                date: '2015年',
+                type: '音乐选秀',
+                description: '参加第四季《中国好声音》，加入汪峰战队',
+                intro: '2015年，黄霄雲参加《中国好声音》第四季，凭借出色的演唱实力加入汪峰战队，开始了她的专业音乐道路。这是她音乐生涯的重要起点。',
+                repertoire: ['多首参赛歌曲'],
+                significance: '《中国好声音》是黄霄雲音乐生涯的起点，让她从专业音乐学生走向了更广阔的舞台。',
+                videos: [
+                    { title: '好声音精彩片段', url: '#' }
+                ]
+            },
+            'P013': {
+                id: 'P013',
+                title: '歌手·当打之年',
+                subtitle: '2020年',
+                location: '长沙',
+                date: '2020年',
+                type: '音乐竞技',
+                description: '作为奇袭歌手参加《歌手·当打之年》',
+                intro: '2020年参加《歌手·当打之年》，作为奇袭歌手演唱《你的答案》等作品。虽然面临网络争议，但依然展现了出色的音乐实力。',
+                repertoire: ['你的答案'],
+                significance: '参加《歌手》节目是黄霄雲职业生涯的重要挑战，让她在更大的舞台上证明了自己的实力。',
+                videos: [
+                    { title: '《你的答案》现场', url: '#' }
+                ]
+            }
+        };
+
+        // 获取URL参数
+        function getUrlParameter(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        // 显示现场演出详情
+        function displayPerformanceDetail(performanceId) {
+            const performance = performancesDatabase[performanceId];
+            if (!performance) {
+                document.getElementById('performanceDetail').innerHTML = `
+                    <div class="detail-container">
+                        <div class="detail-header">
+                            <h2 class="detail-title">演出未找到</h2>
+                            <p class="detail-subtitle">请检查演出ID是否正确</p>
+                        </div>
+                        <div style="text-align: center; margin-top: 2rem;">
+                            <a href="performances.html" class="btn">返回现场演出列表</a>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const repertoireHTML = performance.repertoire.map(song => `
+                <div style="padding: 0.5rem; background: var(--background-light); border-radius: 6px; border-left: 3px solid var(--accent-color); margin-bottom: 0.5rem;">
+                    🎵 ${song}
+                </div>
+            `).join('');
+
+            const videosHTML = performance.videos.map(video => `
+                <div style="margin-bottom: 1rem;">
+                    <a href="${video.url}" target="_blank" class="btn btn-outline">
+                        🎬 ${video.title}
+                    </a>
+                </div>
+            `).join('');
+
+            const detailHTML = `
+                <div class="detail-header">
+                    <h2 class="detail-title">${performance.title}</h2>
+                    <p class="detail-subtitle">${performance.location} | ${performance.date} | ${performance.type}</p>
+                    <div class="card-id" style="display: inline-block; margin-top: 1rem;">${performance.id}</div>
+                </div>
+                
+                <div class="detail-section">
+                    <h3>基本信息</h3>
+                    <div class="detail-info">
+                        <div class="info-item">
+                            <div class="info-label">演出地点</div>
+                            <div class="info-value">${performance.location}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">演出日期</div>
+                            <div class="info-value">${performance.date}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">演出类型</div>
+                            <div class="info-value">${performance.type}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>演出介绍</h3>
+                    <div class="detail-content">
+                        <p><strong>${performance.description}</strong></p>
+                        <br>
+                        <p>${performance.intro}</p>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>演出曲目</h3>
+                    <div style="margin-bottom: 1rem;">
+                        ${repertoireHTML}
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>重要意义</h3>
+                    <div class="detail-content">
+                        <p>${performance.significance}</p>
+                    </div>
+                </div>
+
+                ${performance.videos && performance.videos.length > 0 ? `
+                <div class="detail-section">
+                    <h3>现场视频</h3>
+                    <div class="detail-content">
+                        ${videosHTML}
+                    </div>
+                </div>
+                ` : ''}
+            `;
+
+            document.getElementById('performanceDetail').innerHTML = detailHTML;
+        }
+
+        // 页面加载时显示演出详情
+        document.addEventListener('DOMContentLoaded', function() {
+            const performanceId = getUrlParameter('id');
+            if (performanceId) {
+                displayPerformanceDetail(performanceId);
+            } else {
+                document.getElementById('performanceDetail').innerHTML = `
+                    <div class="detail-container">
+                        <div class="detail-header">
+                            <h2 class="detail-title">参数错误</h2>
+                            <p class="detail-subtitle">请提供演出ID参数</p>
+                        </div>
+                        <div style="text-align: center; margin-top: 2rem;">
+                            <a href="performances.html" class="btn">返回现场演出列表</a>
+                        </div>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>
